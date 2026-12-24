@@ -1,0 +1,16 @@
+<section class="page-width section-pad">
+  <div class="section-top"><div><p class="eyebrow">01 / CATEGORIES</p><h2>SHOP BY CATEGORY</h2></div><a class="view-link" href="{{ routes.all_products_collection_url }}">VIEW ALL ↗</a></div>
+  <div class="category-grid">
+    {% for block in section.blocks %}
+      <a class="category-card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+        <span class="category-index">0{{ forloop.index }}</span>
+        <span class="category-symbol">{{ block.settings.symbol }}</span>
+        <strong>{{ block.settings.title }}</strong>
+        <span class="category-explore">EXPLORE <b>↗</b></span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+{% schema %}
+{"name":"Category grid","blocks":[{"type":"category","name":"Category","settings":[{"type":"text","id":"title","label":"Title","default":"PHONES"},{"type":"text","id":"symbol","label":"Symbol","default":"▣"},{"type":"url","id":"link","label":"Link"}]}],"presets":[{"name":"Category grid","blocks":[{"type":"category","settings":{"title":"PHONES","symbol":"▣"}},{"type":"category","settings":{"title":"ACCESSORIES","symbol":"⌘"}},{"type":"category","settings":{"title":"GAMING","symbol":"🎮"}},{"type":"category","settings":{"title":"AUDIO","symbol":"♫"}},{"type":"category","settings":{"title":"SMART WATCHES","symbol":"◷"}},{"type":"category","settings":{"title":"MORE TECH","symbol":"＋"}}]}]}
+{% endschema %}

@@ -1,0 +1,14 @@
+<section class="page-width section-pad cart-page">
+  <p class="eyebrow">HANKERZZ / YOUR BAG</p><h1 class="page-heading">YOUR CART</h1>
+  {% if cart.item_count > 0 %}
+    <form action="{{ routes.cart_url }}" method="post">
+      {% for item in cart.items %}
+        <div class="cart-row"><a href="{{ item.url }}">{{ item.image | image_url: width: 180 | image_tag }}</a><div><a href="{{ item.url }}"><b>{{ item.product.title }}</b></a><p>{{ item.final_price | money }}</p><label>Qty <input name="updates[]" type="number" value="{{ item.quantity }}" min="0"></label></div><strong>{{ item.final_line_price | money }}</strong></div>
+      {% endfor %}
+      <div class="cart-total">Subtotal: <b>{{ cart.total_price | money }}</b></div>
+      <button class="btn btn-outline" type="submit" name="update">UPDATE CART</button>
+      <button class="btn btn-white" type="submit" name="checkout">CHECKOUT ↗</button>
+    </form>
+  {% else %}<p>Your bag is empty.</p><a class="btn btn-white" href="{{ routes.all_products_collection_url }}">CONTINUE SHOPPING</a>{% endif %}
+</section>
+{% schema %}{"name":"Main cart","settings":[]} {% endschema %}

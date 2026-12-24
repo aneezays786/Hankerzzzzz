@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-banner",
+      "settings": {}
+    },
+    "ticker": {
+      "type": "ticker",
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-grid",
+      "settings": {}
+    },
+    "featured": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "FEATURED PRODUCTS",
+        "products_to_show": 8
+      }
+    },
+    "promo1": {
+      "type": "promo-panels",
+      "settings": {}
+    },
+    "benefits": {
+      "type": "benefits",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "ticker",
+    "categories",
+    "featured",
+    "promo1",
+    "benefits"
+  ]
+}
