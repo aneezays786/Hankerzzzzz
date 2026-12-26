@@ -1,8 +1,0 @@
-<section class="page-width section-pad">
-  <p class="eyebrow">HANKERZZ / COLLECTION</p><h1 class="page-heading">{{ collection.title }}</h1>
-  {% paginate collection.products by 16 %}
-    <div class="product-grid">{% for product in collection.products %}{% render 'product-card', product: product %}{% else %}<p>No products in this collection yet.</p>{% endfor %}</div>
-    <div class="pagination">{{ paginate | default_pagination }}</div>
-  {% endpaginate %}
-</section>
-{% schema %}{"name":"Main collection","settings":[]} {% endschema %}
